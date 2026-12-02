@@ -2,43 +2,61 @@
 % Please edit documentation in R/plot_rjmcmc.R
 \name{plot_water_samples}
 \alias{plot_water_samples}
-\title{Plot individual sampled water-level histories}
+\title{Plot the sampled water-level histories}
 \usage{
 plot_water_samples(
   fits,
-  n = 200,
-  burnin = 0.2,
+  burnin = 0,
+  n = NULL,
   ref_stands = NULL,
   xlim = NULL,
-  col_low = "#2c7fb8",
-  col_ref = grey(0.85),
-  sort_by_J = TRUE,
-  main = "Sampled water histories"
+  col_high = "#2171b5",
+  col_low = "#deebf7",
+  order = c("chain", "J"),
+  n_grid = 1000,
+  main = "Sampled water-level histories"
 )
 }
 \arguments{
-\item{fits}{Output of [rjmcmc_envidiv_fast()] or [rjmcmc_envidiv()], or a
-list of such outputs.}
+\item{fits}{Output of [rjmcmc_envidiv_fast()], [rjmcmc_envidiv()] or
+[rjmcmc_envidivK_fast()], or a list of such outputs (one per chain).}
 
-\item{n}{Number of samples drawn (evenly spaced over the pooled samples).}
+\item{burnin}{Fraction of each chain left out (default 0: all samples).}
 
-\item{burnin}{Fraction of each chain discarded as burn-in.}
+\item{n}{Maximum number of rows per chain; `NULL` (default) draws all
+retained samples, otherwise the chain is thinned evenly.}
 
 \item{ref_stands}{`data.frame` with columns `rise` and `drop` of reference
-lowstands, drawn as grey bands.}
+lowstands, drawn as the top band labelled "truth".}
 
 \item{xlim}{Age range to show; by default the whole tree.}
 
-\item{col_low, col_ref}{Colours of the sampled and the reference lowstands.}
+\item{col_high, col_low}{Colours of high and low water.}
 
-\item{sort_by_J}{If `TRUE`, rows are sorted by the number of lowstands.}
+\item{order}{`"chain"` (default): rows in the order of the chain, start at
+the top; `"J"`: rows sorted by the number of lowstands within each chain.}
+
+\item{n_grid}{Number of grid points along the time axis.}
 
 \item{main}{Title.}
 }
 \value{
-The drawn water-level histories, invisibly.
+Invisibly, a `data.frame` with the chain and iteration of every
+  drawn row, from top to bottom.
 }
 \description{
-Draws a subsample of the posterior water-level histories, one row per
-sample with low water in colour.
+Draws every sampled water-level history as one row, deep blue where the
+lake is high and light blue in its lowstands, in the order in which the
+chain visited them: the start of the chain at the top, the end at the
+bottom. Several chains are stacked below each other. With `ref_stands`,
+the reference history is drawn as an extra band at the top.
+}
+\details{
+The histories are drawn as an image on a time grid of `n_grid` points, so
+tens of thousands of samples are no problem.
+}
+\examples{
+\dontrun{
+plot_water_samples(list(fit1, fit2), ref_stands = lowstands)
+}
 }

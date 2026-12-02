@@ -10,9 +10,10 @@ plot_water_posterior(
   ref_stands = NULL,
   xlim = NULL,
   show_nodes = TRUE,
-  col_low = "#2c7fb8",
+  col_high = "#2171b5",
+  col_low = "#deebf7",
   col_drop = "#d95f0e",
-  col_ref = grey(0.85),
+  col_ref = "black",
   main = NULL
 )
 }
@@ -25,7 +26,9 @@ tree is rescaled by its posterior median.}
 
 \item{ref_stands}{`data.frame` with columns `rise` and `drop` of reference
 lowstands (for example geological reconstructions or, for simulated
-data, the truth), drawn as grey bands with dashed lines at the drops.}
+data, the truth). The reference water level is drawn as a step line in
+the water-level panel, and the reference lowstands as light bands with
+dashed lines at the drops in the drop panel.}
 
 \item{xlim}{Age range to show, for example `c(1.5, 0)`; by default the
 whole tree.}
@@ -33,8 +36,11 @@ whole tree.}
 \item{show_nodes}{If `TRUE` and `phy` is given, node ages are shown as a
 rug below the drop panel.}
 
-\item{col_low, col_drop, col_ref}{Colours of the low-water probability, the
-drop probability and the reference lowstands.}
+\item{col_high, col_low}{Colours of high and low water.}
+
+\item{col_drop}{Colour of the drop probabilities.}
+
+\item{col_ref}{Colour of the reference water level and drop lines.}
 
 \item{main}{Title.}
 }
@@ -42,10 +48,11 @@ drop probability and the reference lowstands.}
 `summary`, invisibly.
 }
 \description{
-Draws, on one age axis, the phylogeny (optional) with the posterior
-probability of low water as background shading, the posterior probability
-of low water through time, and the posterior probability of a drop per
-time bin with the node ages as a rug.
+Draws, on one age axis, the phylogeny (optional) on a background that is
+coloured by the posterior water level (deep blue for high water, light
+blue for low water), the posterior probability of high water through time
+as a water-level panel, and the posterior probability of a drop per time
+bin with the node ages as a rug.
 }
 \examples{
 \dontrun{

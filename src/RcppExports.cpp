@@ -24,6 +24,103 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// envidivK_loglik_cpp
+double envidivK_loglik_cpp(NumericVector pars, NumericVector pi, IntegerMatrix edge, NumericVector ages, int n_tip, NumericVector rise, NumericVector drop, double f, double sigma, double max_z, double tol, bool truncate, std::string method, double atol, double rtol);
+RcppExport SEXP _enviDiv_envidivK_loglik_cpp(SEXP parsSEXP, SEXP piSEXP, SEXP edgeSEXP, SEXP agesSEXP, SEXP n_tipSEXP, SEXP riseSEXP, SEXP dropSEXP, SEXP fSEXP, SEXP sigmaSEXP, SEXP max_zSEXP, SEXP tolSEXP, SEXP truncateSEXP, SEXP methodSEXP, SEXP atolSEXP, SEXP rtolSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type pars(parsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pi(piSEXP);
+    Rcpp::traits::input_parameter< IntegerMatrix >::type edge(edgeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type ages(agesSEXP);
+    Rcpp::traits::input_parameter< int >::type n_tip(n_tipSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rise(riseSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type drop(dropSEXP);
+    Rcpp::traits::input_parameter< double >::type f(fSEXP);
+    Rcpp::traits::input_parameter< double >::type sigma(sigmaSEXP);
+    Rcpp::traits::input_parameter< double >::type max_z(max_zSEXP);
+    Rcpp::traits::input_parameter< double >::type tol(tolSEXP);
+    Rcpp::traits::input_parameter< bool >::type truncate(truncateSEXP);
+    Rcpp::traits::input_parameter< std::string >::type method(methodSEXP);
+    Rcpp::traits::input_parameter< double >::type atol(atolSEXP);
+    Rcpp::traits::input_parameter< double >::type rtol(rtolSEXP);
+    rcpp_result_gen = Rcpp::wrap(envidivK_loglik_cpp(pars, pi, edge, ages, n_tip, rise, drop, f, sigma, max_z, tol, truncate, method, atol, rtol));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rjmcmc_envidivK_cpp
+List rjmcmc_envidivK_cpp(IntegerMatrix edge, NumericVector ages_obs, int n_tip, int K, int occ_mode, NumericVector init, NumericVector init_z, NumericVector init_rise, NumericVector init_drop, NumericVector move_probs, NumericVector rate_bounds, NumericVector sigma_bounds, NumericVector r_bounds, NumericVector shape_bounds, NumericVector shift_scales, double rate_step, double sigma_step, double r_step, double ts_step, double shape_step, double occ_step, double birth_sd, double birth_unif, double dur_min, int n_iter, int thin, bool prior_only, bool tie_lambda, double f, double time_scale_sd, std::string method, double atol, double rtol, double max_z, double tol, bool truncate, bool use_cache, bool check_cache, bool verbose, int print_every, double ess_burnin, Nullable<Function> progress_fn);
+RcppExport SEXP _enviDiv_rjmcmc_envidivK_cpp(SEXP edgeSEXP, SEXP ages_obsSEXP, SEXP n_tipSEXP, SEXP KSEXP, SEXP occ_modeSEXP, SEXP initSEXP, SEXP init_zSEXP, SEXP init_riseSEXP, SEXP init_dropSEXP, SEXP move_probsSEXP, SEXP rate_boundsSEXP, SEXP sigma_boundsSEXP, SEXP r_boundsSEXP, SEXP shape_boundsSEXP, SEXP shift_scalesSEXP, SEXP rate_stepSEXP, SEXP sigma_stepSEXP, SEXP r_stepSEXP, SEXP ts_stepSEXP, SEXP shape_stepSEXP, SEXP occ_stepSEXP, SEXP birth_sdSEXP, SEXP birth_unifSEXP, SEXP dur_minSEXP, SEXP n_iterSEXP, SEXP thinSEXP, SEXP prior_onlySEXP, SEXP tie_lambdaSEXP, SEXP fSEXP, SEXP time_scale_sdSEXP, SEXP methodSEXP, SEXP atolSEXP, SEXP rtolSEXP, SEXP max_zSEXP, SEXP tolSEXP, SEXP truncateSEXP, SEXP use_cacheSEXP, SEXP check_cacheSEXP, SEXP verboseSEXP, SEXP print_everySEXP, SEXP ess_burninSEXP, SEXP progress_fnSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< IntegerMatrix >::type edge(edgeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type ages_obs(ages_obsSEXP);
+    Rcpp::traits::input_parameter< int >::type n_tip(n_tipSEXP);
+    Rcpp::traits::input_parameter< int >::type K(KSEXP);
+    Rcpp::traits::input_parameter< int >::type occ_mode(occ_modeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init(initSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_z(init_zSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_rise(init_riseSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_drop(init_dropSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type move_probs(move_probsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rate_bounds(rate_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type sigma_bounds(sigma_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type r_bounds(r_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type shape_bounds(shape_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type shift_scales(shift_scalesSEXP);
+    Rcpp::traits::input_parameter< double >::type rate_step(rate_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type sigma_step(sigma_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type r_step(r_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type ts_step(ts_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type shape_step(shape_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type occ_step(occ_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type birth_sd(birth_sdSEXP);
+    Rcpp::traits::input_parameter< double >::type birth_unif(birth_unifSEXP);
+    Rcpp::traits::input_parameter< double >::type dur_min(dur_minSEXP);
+    Rcpp::traits::input_parameter< int >::type n_iter(n_iterSEXP);
+    Rcpp::traits::input_parameter< int >::type thin(thinSEXP);
+    Rcpp::traits::input_parameter< bool >::type prior_only(prior_onlySEXP);
+    Rcpp::traits::input_parameter< bool >::type tie_lambda(tie_lambdaSEXP);
+    Rcpp::traits::input_parameter< double >::type f(fSEXP);
+    Rcpp::traits::input_parameter< double >::type time_scale_sd(time_scale_sdSEXP);
+    Rcpp::traits::input_parameter< std::string >::type method(methodSEXP);
+    Rcpp::traits::input_parameter< double >::type atol(atolSEXP);
+    Rcpp::traits::input_parameter< double >::type rtol(rtolSEXP);
+    Rcpp::traits::input_parameter< double >::type max_z(max_zSEXP);
+    Rcpp::traits::input_parameter< double >::type tol(tolSEXP);
+    Rcpp::traits::input_parameter< bool >::type truncate(truncateSEXP);
+    Rcpp::traits::input_parameter< bool >::type use_cache(use_cacheSEXP);
+    Rcpp::traits::input_parameter< bool >::type check_cache(check_cacheSEXP);
+    Rcpp::traits::input_parameter< bool >::type verbose(verboseSEXP);
+    Rcpp::traits::input_parameter< int >::type print_every(print_everySEXP);
+    Rcpp::traits::input_parameter< double >::type ess_burnin(ess_burninSEXP);
+    Rcpp::traits::input_parameter< Nullable<Function> >::type progress_fn(progress_fnSEXP);
+    rcpp_result_gen = Rcpp::wrap(rjmcmc_envidivK_cpp(edge, ages_obs, n_tip, K, occ_mode, init, init_z, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shape_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, shape_step, occ_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, truncate, use_cache, check_cache, verbose, print_every, ess_burnin, progress_fn));
+    return rcpp_result_gen;
+END_RCPP
+}
+// envidivK_sim_cpp
+List envidivK_sim_cpp(double mu, double lH, double lL, double alpha, double shape, NumericVector pi, NumericVector rise_age, NumericVector drop_age, double T, int max_species);
+RcppExport SEXP _enviDiv_envidivK_sim_cpp(SEXP muSEXP, SEXP lHSEXP, SEXP lLSEXP, SEXP alphaSEXP, SEXP shapeSEXP, SEXP piSEXP, SEXP rise_ageSEXP, SEXP drop_ageSEXP, SEXP TSEXP, SEXP max_speciesSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type mu(muSEXP);
+    Rcpp::traits::input_parameter< double >::type lH(lHSEXP);
+    Rcpp::traits::input_parameter< double >::type lL(lLSEXP);
+    Rcpp::traits::input_parameter< double >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< double >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pi(piSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rise_age(rise_ageSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type drop_age(drop_ageSEXP);
+    Rcpp::traits::input_parameter< double >::type T(TSEXP);
+    Rcpp::traits::input_parameter< int >::type max_species(max_speciesSEXP);
+    rcpp_result_gen = Rcpp::wrap(envidivK_sim_cpp(mu, lH, lL, alpha, shape, pi, rise_age, drop_age, T, max_species));
+    return rcpp_result_gen;
+END_RCPP
+}
 // envidiv_loglik_cpp
 double envidiv_loglik_cpp(NumericVector pars, IntegerMatrix edge, NumericVector ages, int n_tip, NumericVector rise, NumericVector drop, double sigma, double max_z, double tol, double f, std::string method, double atol, double rtol);
 RcppExport SEXP _enviDiv_envidiv_loglik_cpp(SEXP parsSEXP, SEXP edgeSEXP, SEXP agesSEXP, SEXP n_tipSEXP, SEXP riseSEXP, SEXP dropSEXP, SEXP sigmaSEXP, SEXP max_zSEXP, SEXP tolSEXP, SEXP fSEXP, SEXP methodSEXP, SEXP atolSEXP, SEXP rtolSEXP) {
@@ -44,6 +141,50 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< double >::type atol(atolSEXP);
     Rcpp::traits::input_parameter< double >::type rtol(rtolSEXP);
     rcpp_result_gen = Rcpp::wrap(envidiv_loglik_cpp(pars, edge, ages, n_tip, rise, drop, sigma, max_z, tol, f, method, atol, rtol));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rjmcmc_envidiv_cpp
+List rjmcmc_envidiv_cpp(IntegerMatrix edge, NumericVector ages_obs, int n_tip, NumericVector init_pars, double init_sigma, double init_r, double init_ts, NumericVector init_rise, NumericVector init_drop, NumericVector move_probs, NumericVector rate_bounds, NumericVector sigma_bounds, NumericVector r_bounds, NumericVector shift_scales, double rate_step, double sigma_step, double r_step, double ts_step, double birth_sd, double birth_unif, double dur_min, int n_iter, int thin, bool prior_only, bool tie_lambda, double f, double time_scale_sd, std::string method, double atol, double rtol, double max_z, double tol, bool use_cache, bool check_cache);
+RcppExport SEXP _enviDiv_rjmcmc_envidiv_cpp(SEXP edgeSEXP, SEXP ages_obsSEXP, SEXP n_tipSEXP, SEXP init_parsSEXP, SEXP init_sigmaSEXP, SEXP init_rSEXP, SEXP init_tsSEXP, SEXP init_riseSEXP, SEXP init_dropSEXP, SEXP move_probsSEXP, SEXP rate_boundsSEXP, SEXP sigma_boundsSEXP, SEXP r_boundsSEXP, SEXP shift_scalesSEXP, SEXP rate_stepSEXP, SEXP sigma_stepSEXP, SEXP r_stepSEXP, SEXP ts_stepSEXP, SEXP birth_sdSEXP, SEXP birth_unifSEXP, SEXP dur_minSEXP, SEXP n_iterSEXP, SEXP thinSEXP, SEXP prior_onlySEXP, SEXP tie_lambdaSEXP, SEXP fSEXP, SEXP time_scale_sdSEXP, SEXP methodSEXP, SEXP atolSEXP, SEXP rtolSEXP, SEXP max_zSEXP, SEXP tolSEXP, SEXP use_cacheSEXP, SEXP check_cacheSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< IntegerMatrix >::type edge(edgeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type ages_obs(ages_obsSEXP);
+    Rcpp::traits::input_parameter< int >::type n_tip(n_tipSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_pars(init_parsSEXP);
+    Rcpp::traits::input_parameter< double >::type init_sigma(init_sigmaSEXP);
+    Rcpp::traits::input_parameter< double >::type init_r(init_rSEXP);
+    Rcpp::traits::input_parameter< double >::type init_ts(init_tsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_rise(init_riseSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type init_drop(init_dropSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type move_probs(move_probsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rate_bounds(rate_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type sigma_bounds(sigma_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type r_bounds(r_boundsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type shift_scales(shift_scalesSEXP);
+    Rcpp::traits::input_parameter< double >::type rate_step(rate_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type sigma_step(sigma_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type r_step(r_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type ts_step(ts_stepSEXP);
+    Rcpp::traits::input_parameter< double >::type birth_sd(birth_sdSEXP);
+    Rcpp::traits::input_parameter< double >::type birth_unif(birth_unifSEXP);
+    Rcpp::traits::input_parameter< double >::type dur_min(dur_minSEXP);
+    Rcpp::traits::input_parameter< int >::type n_iter(n_iterSEXP);
+    Rcpp::traits::input_parameter< int >::type thin(thinSEXP);
+    Rcpp::traits::input_parameter< bool >::type prior_only(prior_onlySEXP);
+    Rcpp::traits::input_parameter< bool >::type tie_lambda(tie_lambdaSEXP);
+    Rcpp::traits::input_parameter< double >::type f(fSEXP);
+    Rcpp::traits::input_parameter< double >::type time_scale_sd(time_scale_sdSEXP);
+    Rcpp::traits::input_parameter< std::string >::type method(methodSEXP);
+    Rcpp::traits::input_parameter< double >::type atol(atolSEXP);
+    Rcpp::traits::input_parameter< double >::type rtol(rtolSEXP);
+    Rcpp::traits::input_parameter< double >::type max_z(max_zSEXP);
+    Rcpp::traits::input_parameter< double >::type tol(tolSEXP);
+    Rcpp::traits::input_parameter< bool >::type use_cache(use_cacheSEXP);
+    Rcpp::traits::input_parameter< bool >::type check_cache(check_cacheSEXP);
+    rcpp_result_gen = Rcpp::wrap(rjmcmc_envidiv_cpp(edge, ages_obs, n_tip, init_pars, init_sigma, init_r, init_ts, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, use_cache, check_cache));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -201,7 +342,11 @@ END_RCPP
 
 static const R_CallMethodDef CallEntries[] = {
     {"_enviDiv_create_tree_cpp", (DL_FUNC) &_enviDiv_create_tree_cpp, 4},
+    {"_enviDiv_envidivK_loglik_cpp", (DL_FUNC) &_enviDiv_envidivK_loglik_cpp, 15},
+    {"_enviDiv_rjmcmc_envidivK_cpp", (DL_FUNC) &_enviDiv_rjmcmc_envidivK_cpp, 42},
+    {"_enviDiv_envidivK_sim_cpp", (DL_FUNC) &_enviDiv_envidivK_sim_cpp, 10},
     {"_enviDiv_envidiv_loglik_cpp", (DL_FUNC) &_enviDiv_envidiv_loglik_cpp, 13},
+    {"_enviDiv_rjmcmc_envidiv_cpp", (DL_FUNC) &_enviDiv_rjmcmc_envidiv_cpp, 34},
     {"_enviDiv_test_envidiv_tbb", (DL_FUNC) &_enviDiv_test_envidiv_tbb, 2},
     {"_enviDiv_create_ref_table_tbb_serial", (DL_FUNC) &_enviDiv_create_ref_table_tbb_serial, 6},
     {"_enviDiv_create_ref_table_tbb_par", (DL_FUNC) &_enviDiv_create_ref_table_tbb_par, 6},

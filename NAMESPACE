@@ -2,12 +2,14 @@
 
 export(abc_smc)
 export(abc_smc_par)
+export(add_dating_error)
 export(calc_sum_stats)
 export(create_ref_table_tbb_par)
 export(create_ref_table_tbb_serial)
 export(create_reference_table)
 export(create_statistics_list)
 export(create_tree_cpp)
+export(envidivK_loglik)
 export(envidiv_loglik)
 export(envidiv_loglik_fast)
 export(fit_envidiv)
@@ -27,13 +29,20 @@ export(param_from_prior)
 export(param_from_prior_cpp)
 export(param_from_prior_exp)
 export(param_from_prior_exp_cpp)
+export(pi_from_p)
 export(plot_rj_diagnostics)
+export(plot_rj_progress)
 export(plot_water_posterior)
 export(plot_water_samples)
 export(read_reference_table)
+export(rjK_defaults)
 export(rj_drop_clusters)
 export(rj_water_summary)
 export(rjmcmc_envidiv)
+export(rjmcmc_envidivK_fast)
+export(rjmcmc_envidiv_fast)
+export(sim_envidivK)
+export(sim_envidivK_tree)
 export(sim_envidiv_cpp)
 export(sim_envidiv_tree)
 export(sim_envidiv_tree2)
@@ -42,6 +51,7 @@ export(sim_envidiv_tree_new_cond)
 export(sim_new_cond_cpp)
 export(sim_table_to_newick)
 export(sim_table_to_phy)
+export(sim_water_history)
 export(sq_numbers_cpp_tbb)
 export(test_envidiv_tbb)
 export(water_to_stands)
@@ -49,12 +59,34 @@ import(Rcpp)
 importFrom(RcppParallel, RcppParallelLibs)
 importFrom(grDevices,
   adjustcolor,
+  colorRampPalette,
+  dev.flush,
+  dev.hold,
   grey,
   hcl.colors
 )
-importFrom(graphics,hist)
+importFrom(graphics,
+  abline,
+  axis,
+  box,
+  hist,
+  layout,
+  legend,
+  lines,
+  par,
+  plot,
+  polygon,
+  rasterImage,
+  rect,
+  segments
+)
 importFrom(stats,
+  dbinom,
   median,
+  pnorm,
+  qnorm,
+  rexp,
+  runif,
   sd
 )
 useDynLib(enviDiv)

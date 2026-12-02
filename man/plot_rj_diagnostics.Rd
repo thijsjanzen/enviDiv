@@ -7,8 +7,8 @@
 plot_rj_diagnostics(fits, burnin = 0.2)
 }
 \arguments{
-\item{fits}{Output of [rjmcmc_envidiv_fast()] or [rjmcmc_envidiv()], or a
-list of such outputs (one per chain).}
+\item{fits}{Output of [rjmcmc_envidiv_fast()], [rjmcmc_envidiv()] or
+[rjmcmc_envidivK_fast()], or a list of such outputs (one per chain).}
 
 \item{burnin}{Fraction of each chain treated as burn-in (marked in the
 traces and excluded from the distribution of the number of lowstands).}
@@ -17,7 +17,9 @@ traces and excluded from the distribution of the number of lowstands).}
 `NULL`, invisibly.
 }
 \description{
-Traces of the log-likelihood, the number of lowstands, the rates, `sigma`,
-`r` and (if sampled) the time-scale factor, one colour per chain, and the
-posterior distribution of the number of lowstands per chain.
+Traces of the log-likelihood, the number of lowstands and all sampled
+parameters (rates, `sigma`, the water-change rate `r` or the drop and rise
+rates, and for the extended model the completion shape and the occupancy
+`p` or `pi`; the time-scale factor if it was sampled), one colour per
+chain, and the posterior distribution of the number of lowstands per chain.
 }

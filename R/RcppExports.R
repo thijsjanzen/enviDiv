@@ -13,8 +13,131 @@ create_tree_cpp <- function(parameters, waterlevel_changes, crown_age, max_lin) 
     .Call('_enviDiv_create_tree_cpp', PACKAGE = 'enviDiv', parameters, waterlevel_changes, crown_age, max_lin)
 }
 
+#' Log-likelihood of the extended envidiv model (C++ core)
+#'
+#' @param pars Named vector with `mu`, `lambda_H`, `lambda_L`, `alpha` and
+#'   `shape` (Weibull shape of the completion hazard, `>= 1`).
+#' @param pi Probabilities that a species occupies `m = 1, ..., K` basins
+#'   after a drop.
+#' @param edge Edge matrix of the tree.
+#' @param ages Ages of all nodes (tips first), in true time.
+#' @param n_tip Number of tips.
+#' @param rise,drop Lowstands, ordered by age.
+#' @param f Sampling fraction.
+#' @param sigma Dating error of pump nodes; 0 for exact pump nodes.
+#' @param max_z With `sigma > 0`, pump labels are considered for drop ages
+#'   within `max_z * sigma` of a node age.
+#' @param tol With `sigma = 0`, nodes within `tol` of a drop age are pump
+#'   nodes.
+#' @param truncate If `TRUE`, the dating-error kernel is truncated at the
+#'   distance to the nearest neighbouring node (as in the enviDiv
+#'   simulator); this excludes nested clusters and is meant for comparison
+#'   with the two-basin model. If `FALSE`, an untruncated normal kernel.
+#' @param method,atol,rtol odeint stepper and tolerances.
+#' @return The log-likelihood, conditioned on survival of both crown
+#'   lineages.
+#' @keywords internal
+envidivK_loglik_cpp <- function(pars, pi, edge, ages, n_tip, rise, drop, f = 1.0, sigma = 0.0, max_z = 5.0, tol = 1e-6, truncate = FALSE, method = "odeint::runge_kutta_cash_karp54", atol = 1e-10, rtol = 1e-8) {
+    .Call('_enviDiv_envidivK_loglik_cpp', PACKAGE = 'enviDiv', pars, pi, edge, ages, n_tip, rise, drop, f, sigma, max_z, tol, truncate, method, atol, rtol)
+}
+
+#' Reversible-jump MCMC for the extended envidiv model (C++ core)
+#'
+#' Low-level interface used by [rjmcmc_envidivK_fast()]; call that function
+#' instead.
+#'
+#' @param edge Edge matrix of the tree.
+#' @param ages_obs Observed ages of all nodes (tips first).
+#' @param n_tip Number of tips.
+#' @param K Number of basins.
+#' @param occ_mode 0: occupancy via the per-basin probability `p`; 1: free
+#'   `pi`.
+#' @param init Numeric vector of starting values: `mu`, `lambda_H`,
+#'   `lambda_L`, `alpha`, `shape`, `sigma`, `r_drop`, `r_rise`,
+#'   `time_scale`, `p`.
+#' @param init_z Starting log-ratios `log(pi_m / pi_K)` (free occupancy).
+#' @param init_rise,init_drop Starting lowstands.
+#' @param move_probs Move probabilities in the order rates, sigma, r_drop,
+#'   r_rise, shift, shift_stand, birth, death, ts, shape, occupancy.
+#' @param rate_bounds,sigma_bounds,r_bounds,shape_bounds Prior bounds.
+#' @param shift_scales Standard deviations of the shift moves.
+#' @param rate_step,sigma_step,r_step,ts_step,shape_step,occ_step Step sizes.
+#' @param birth_sd,birth_unif,dur_min Settings of the birth proposal.
+#' @param n_iter,thin Iterations and thinning.
+#' @param prior_only Ignore the likelihood.
+#' @param tie_lambda Set `lambda_L` equal to `lambda_H`.
+#' @param f Sampling fraction.
+#' @param time_scale_sd Standard deviation of the lognormal prior on the
+#'   time-scale factor.
+#' @param method,atol,rtol odeint stepper and tolerances.
+#' @param max_z,tol,truncate Passed to the likelihood.
+#' @param use_cache,check_cache Caching of partial likelihoods, and a check
+#'   of cached against full evaluations.
+#' @param verbose Print progress.
+#' @param print_every Print a progress line every `print_every` iterations.
+#' @param ess_burnin Fraction of the retained samples discarded before
+#'   computing the effective sample sizes shown in the progress lines.
+#' @param progress_fn `NULL` or an R function `f(trace, stands, it, n_iter)`
+#'   called every `print_every` iterations with the samples obtained so far
+#'   (used for progress plots). It must catch its own errors and interrupts
+#'   and return `"ok"`, `"error"` (progress calls are then switched off) or
+#'   `"interrupt"` (the sampler stops and returns its samples).
+#' @return A list with the trace, sampled lowstands, acceptance rates and
+#'   evaluation counts.
+#' @keywords internal
+rjmcmc_envidivK_cpp <- function(edge, ages_obs, n_tip, K, occ_mode, init, init_z, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shape_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, shape_step, occ_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, truncate, use_cache, check_cache, verbose = TRUE, print_every = 10000L, ess_burnin = 0.2, progress_fn = NULL) {
+    .Call('_enviDiv_rjmcmc_envidivK_cpp', PACKAGE = 'enviDiv', edge, ages_obs, n_tip, K, occ_mode, init, init_z, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shape_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, shape_step, occ_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, truncate, use_cache, check_cache, verbose, print_every, ess_burnin, progress_fn)
+}
+
+envidivK_sim_cpp <- function(mu, lH, lL, alpha, shape, pi, rise_age, drop_age, T, max_species) {
+    .Call('_enviDiv_envidivK_sim_cpp', PACKAGE = 'enviDiv', mu, lH, lL, alpha, shape, pi, rise_age, drop_age, T, max_species)
+}
+
 envidiv_loglik_cpp <- function(pars, edge, ages, n_tip, rise, drop, sigma = 0.0, max_z = 5.0, tol = 1e-6, f = 1.0, method = "odeint::runge_kutta_cash_karp54", atol = 1e-12, rtol = 1e-10) {
     .Call('_enviDiv_envidiv_loglik_cpp', PACKAGE = 'enviDiv', pars, edge, ages, n_tip, rise, drop, sigma, max_z, tol, f, method, atol, rtol)
+}
+
+#' Reversible-jump MCMC over water-level histories (C++ core)
+#'
+#' Low-level interface used by [rjmcmc_envidiv_fast()], which prepares the
+#' arguments from a tree, starting values and [rj_defaults()]; call that
+#' function instead.
+#'
+#' @param edge Edge matrix of the tree (`phy$edge`).
+#' @param ages_obs Observed ages of all nodes (tips first); tips have age 0.
+#' @param n_tip Number of tips.
+#' @param init_pars Named starting rates `mu`, `lambda_H`, `lambda_L`,
+#'   `alpha`.
+#' @param init_sigma,init_r,init_ts Starting values of the dating error, the
+#'   water-change rate and the time-scale factor.
+#' @param init_rise,init_drop Starting lowstands (rise and drop ages, ordered
+#'   by age).
+#' @param move_probs Probabilities of the moves, in the order rates, sigma,
+#'   r, shift, shift_stand, birth, death, ts.
+#' @param rate_bounds,sigma_bounds,r_bounds Bounds of the log-uniform priors.
+#' @param shift_scales Standard deviations of the shift moves.
+#' @param rate_step,sigma_step,r_step,ts_step Standard deviations of the log
+#'   random walks.
+#' @param birth_sd,birth_unif,dur_min Settings of the birth proposal (see
+#'   [rj_defaults()]).
+#' @param n_iter,thin Number of iterations and thinning interval.
+#' @param prior_only If `TRUE`, the likelihood is ignored.
+#' @param tie_lambda If `TRUE`, `lambda_L` equals `lambda_H`.
+#' @param f Sampling fraction.
+#' @param time_scale_sd Standard deviation of the lognormal prior on the
+#'   time-scale factor (only used when the `ts` move has positive
+#'   probability).
+#' @param method,atol,rtol odeint stepper and tolerances.
+#' @param max_z,tol Passed to the likelihood.
+#' @param use_cache Reuse cached partial likelihoods after water-history
+#'   moves.
+#' @param check_cache Compare every cached evaluation with a full one.
+#' @return A list with the trace matrix, the sampled lowstands, acceptance
+#'   rates, the crown age, counts of (partial) evaluations and the largest
+#'   cache discrepancy.
+#' @keywords internal
+rjmcmc_envidiv_cpp <- function(edge, ages_obs, n_tip, init_pars, init_sigma, init_r, init_ts, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, use_cache, check_cache) {
+    .Call('_enviDiv_rjmcmc_envidiv_cpp', PACKAGE = 'enviDiv', edge, ages_obs, n_tip, init_pars, init_sigma, init_r, init_ts, init_rise, init_drop, move_probs, rate_bounds, sigma_bounds, r_bounds, shift_scales, rate_step, sigma_step, r_step, ts_step, birth_sd, birth_unif, dur_min, n_iter, thin, prior_only, tie_lambda, f, time_scale_sd, method, atol, rtol, max_z, tol, use_cache, check_cache)
 }
 
 #' function to test table conversion
